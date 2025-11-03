@@ -21,7 +21,9 @@ export const Header = () => {
 						{
 							HEADER_LINKS.map((link) => (
 								<li key={link.href}>
-									<Link href={`/${locale}/${link.href}`} className={``}>
+									<Link href={`/${locale}/${link.href}`} className={` hover:underline 
+										px-3 py-1 rounded
+										${pathnameWithoutLocale === `/${link.href}` ? "font-bold bg-blue-500" : ""}`}>
 										{link.label}
 									</Link>
 								</li>
