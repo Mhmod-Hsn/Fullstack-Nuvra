@@ -23,7 +23,7 @@ export const Header = () => {
 	}, [locale, setLanguage]);
 
 	return (
-		<header className="p-4 bg-gray-200 dark:bg-gray-800 flex justify-between items-center">
+		<header className="p-4 bg-gray-200 dark:bg-gray-900 flex justify-between items-center">
 			<div className="flex items-center gap-8">
 				<h1 className="text-2xl font-bold">Logo</h1>
 				<nav>
