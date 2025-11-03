@@ -1,3 +1,4 @@
+import { Header } from "@/components/Header";
 import "@/styles/globals.css";
 
 import type { Metadata } from "next";
@@ -28,6 +29,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <Header />
         {children}
       </body>
     </html>
