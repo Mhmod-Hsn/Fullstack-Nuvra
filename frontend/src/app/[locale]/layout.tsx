@@ -1,4 +1,5 @@
 import { Header } from "@/components/Header";
+import { LanguageProvider } from "@/context/LanguageContext";
 import "@/styles/globals.css";
 
 import type { Metadata } from "next";
@@ -25,13 +26,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        <Header />
-        {children}
-      </body>
-    </html>
-  );
+		<html lang="en">
+			<body
+				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+			>
+				<LanguageProvider>
+					<Header />
+					{children}
+				</LanguageProvider>
+			</body>
+		</html>
+	);
 }

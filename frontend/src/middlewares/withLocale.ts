@@ -1,4 +1,5 @@
 import { API_AUTH_PREFIX, LANGS } from "@/const";
+import { Locale } from "@/types/i18n";
 import { NextFetchEvent, NextRequest, NextResponse } from "next/server";
 import { CustomMiddleware } from "./chain";
 
@@ -14,7 +15,7 @@ export function withLocale(nextMiddleware: CustomMiddleware) {
 
 		// Extract locale from pathname to use for settings request
 		const { pathname } = request.nextUrl;
-		const currentLocale = pathname.split("/")[1];
+		const currentLocale = pathname.split("/")[1] as Locale;
 
 		// Redirect if there is no locale
 		if (!currentLocale || !LANGS.includes(currentLocale)) {
