@@ -8,7 +8,7 @@ export const Header = () => {
 	// current locale can be extracted from the URL if needed
 	const params = useParams();
 	const pathname = usePathname();
-	
+
 	const locale = params.locale;
 	const pathnameWithoutLocale = pathname.replace(`/${locale}`, "");
 
@@ -18,17 +18,18 @@ export const Header = () => {
 				<h1 className="text-2xl font-bold">Logo</h1>
 				<nav>
 					<ul className="flex space-x-4">
-						{
-							HEADER_LINKS.map((link) => (
-								<li key={link.href}>
-									<Link href={`/${locale}/${link.href}`} className={` hover:underline 
+						{HEADER_LINKS.map((link) => (
+							<li key={link.href}>
+								<Link
+									href={`/${locale}/${link.href}`}
+									className={` hover:underline 
 										px-3 py-1 rounded
-										${pathnameWithoutLocale === `/${link.href}` ? "font-bold bg-blue-500" : ""}`}>
-										{link.label}
-									</Link>
-								</li>
-							))
-						}
+										${pathnameWithoutLocale === `/${link.href}` ? "font-bold bg-blue-500" : ""}`}
+								>
+									{link.label}
+								</Link>
+							</li>
+						))}
 					</ul>
 				</nav>
 			</div>
